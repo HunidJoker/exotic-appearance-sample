@@ -51,6 +51,7 @@ function init() {
   $('#preview').hidden = false;
   form.querySelectorAll('input, select, textarea, button').forEach(el => { el.disabled = true; });
   status.textContent = 'This is a sample. Booking is turned off.';
+  form.querySelector('button').textContent = 'Booking is off in this sample';
   document.querySelectorAll('.offers').forEach(list => list.replaceChildren(...offers.map(o => {
     const li = document.createElement('li');
     li.className = 'card offer';
@@ -60,6 +61,11 @@ function init() {
     row.appendChild(document.createElement('b')).textContent = `$${o.price}`;
     row.appendChild(document.createElement('span')).textContent = o.tag || length(o.minutes[0]);
     add('p', o.note || '');
+    const link = add('a', 'Request this \u2192', 'btn outline');
+    link.href = '#book';
+    link.dataset.offer = o.id;
+    // The whole price card is a button to the booking tab, not just the link.
+    li.addEventListener('click', e => { if (!e.target.closest('a')) link.click(); });
     return li;
   })));
   field.offer.replaceChildren(...offers.map(o => option(o.id, o.name)));
